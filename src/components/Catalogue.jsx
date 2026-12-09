@@ -64,7 +64,7 @@ export default function Catalogue({ onSelect }) {
         <p className={styles.sub}>{stockLabel}. Precios orientativos del catálogo web.</p>
       </div>
 
-      {(import.meta.env.VITE_CAFELITO_RELEASES !== 'false' || new URLSearchParams(window.location.search).get('novedades') === '1') && <CoffeeReleases />}
+      <CoffeeReleases />
 
       <div className={styles.grid}>
         {coffees.map(coffee => (

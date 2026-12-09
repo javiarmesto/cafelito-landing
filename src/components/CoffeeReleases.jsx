@@ -10,6 +10,12 @@ defaultReleasesURL.hash = ''
 const releasesURL = new URL(import.meta.env.VITE_CAFELITO_RELEASES_URL || defaultReleasesURL.href, window.location.origin)
 
 export default function CoffeeReleases() {
+  const enabled = import.meta.env.VITE_CAFELITO_RELEASES !== 'false' ||
+    new URLSearchParams(window.location.search).get('novedades') === '1'
+  return enabled ? <PublishedCoffeeReleases /> : null
+}
+
+function PublishedCoffeeReleases() {
   const [items, setItems] = useState([])
   const [status, setStatus] = useState('loading')
   const [revision, setRevision] = useState(0)
