@@ -13,6 +13,7 @@ import { useCatalog } from '../context/CatalogContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { useTelemetry } from '../context/TelemetryContext.jsx'
 import { formatPrice } from '../data/money.js'
+import CoffeeReleases from './CoffeeReleases.jsx'
 import styles from './LiveCatalogue.module.css'
 
 const FOCUS_MS = 12000
@@ -68,6 +69,8 @@ export default function LiveCatalogue({ onSelect }) {
           {stockLabel}
         </span>
       </header>
+
+      <CoffeeReleases />
 
       <div className={styles.grid}>
         {coffees.map(coffee => {
